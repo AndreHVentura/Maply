@@ -1,5 +1,9 @@
 # MAPLY
-<p align="left">
+
+ <div align = center>
+   <img src="./frontend/public/maply_banner.png" width="800">
+ </div>
+<p align="center">
   Sistema de gerenciamento financeiro pessoal para controle de receitas, despesas, cartões, investimentos e financiamentos. 
 </p>
 
