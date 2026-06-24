@@ -35,12 +35,11 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 
 # TECNOLOGIAS
 
-## Frontend
+### Frontend
 <p>
   <img src="https://skillicons.dev/icons?i=react,typescript,vite" />
 </p>
 
-### Bibliotecas
 - React
 - TypeScript
 - Vite
@@ -50,14 +49,10 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 - Shadcn/UI
 - Radix UI
 
----
-
-## Backend
+### Backend
 <p>
   <img src="https://skillicons.dev/icons?i=nodejs,typescript,express,mongodb,postgresql" />
 </p>
-
-### Bibliotecas
 
 - Node.js
 - Express
@@ -67,29 +62,19 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 - PostgreSQL
 - CORS
 
----
-
-## Banco de Dados
-
+### Banco de Dados
 <p>
   <img src="https://skillicons.dev/icons?i=mongodb,postgresql" />
 </p>
-
-### Tecnologias
 
 - MongoDB
 - PostgreSQL
 - Mongoose
 
----
-
-## Ferramentas
-
+### Ferramentas
 <p>
   <img src="https://skillicons.dev/icons?i=git,github,figma,vscode" />
 </p>
-
-### Ferramentas Utilizadas
 
 - Git
 - GitHub
