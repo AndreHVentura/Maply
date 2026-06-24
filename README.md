@@ -1,0 +1,330 @@
+# MAPLY
+<p align="left">
+  Sistema de gerenciamento financeiro pessoal para controle de receitas, despesas, cartões, investimentos e financiamentos. 
+</p>
+
+# SOBRE O PROJETO
+O MAPLY foi desenvolvido para auxiliar usuários no planejamento financeiro pessoal, permitindo acompanhar receitas, despesas, limites de cartões, investimentos, financiamentos e compromissos financeiros futuros.
+O sistema oferece uma visão consolidada da situação financeira do usuário através de dashboards, gráficos analíticos e projeções financeiras.
+
+---
+
+# TECNOLOGIAS
+
+---
+
+# OBJETIVOS
+
+### Planejamento Financeiro
+- Organizar receitas
+- Planejar orçamento mensal
+- Controlar despesas
+  
+### Controle Financeiro
+- Registrar movimentações
+- Gerenciar cartões
+- Acompanhar vencimentos
+  
+### Investimentos
+- Registrar aplicações
+- Monitorar crescimento patrimonial
+- Avaliar rentabilidade
+
+### Financiamentos
+- Controlar parcelas
+- Monitorar saldo devedor
+- Simular amortizações
+
+---
+
+# MÓDULOS
+
+## Dashboard
+Responsável por consolidar indicadores financeiros.
+- Componentes
+- Saldo Total
+- Última Receita
+- Última Despesa
+- Gastos por Categoria
+- Insights Financeiros
+- Últimas Movimentações
+- Uso dos Cartões
+
+## Orçamento
+Responsável pelo planejamento financeiro.
+- Componentes
+- Resumo do Orçamento
+- Fontes de Renda
+- Investimentos e Reservas
+- Gastos Fixos
+- Gastos Extras
+- Limite dos Cartões
+  
+## Movimentações
+Responsável pelo registro financeiro.
+- Componentes
+- Receitas
+- Despesas
+- Compras Parceladas
+- Compras em Cartões
+
+## Calendário
+Responsável pelo acompanhamento de eventos financeiros.
+- Componentes
+- Recebimentos
+- Vencimentos
+- Parcelas
+- Contas Fixas
+
+## Investimentos
+Responsável pela gestão patrimonial.
+- Componentes
+- Carteira
+- Rentabilidade
+- Histórico
+- Evolução
+
+## Financiamentos
+Responsável pelo acompanhamento de dívidas.
+- Componentes
+- Parcelas
+- Saldo Devedor
+- Amortização
+- Histórico de Pagamentos
+
+---
+
+# REGRAS DE NEGOCÍO
+
+## R001
+O Dashboard deve exibir automaticamente o mês e ano atual.
+Exemplo:
+```
+Junho/2026
+
+```
+
+## R002
+O gráfico de uso dos cartões deve utilizar dados reais cadastrados.
+
+## R003
+O gráfico de gastos por categoria deve exibir todas as categorias existentes.
+Incluindo:
+```
+Parcelamentos
+
+```
+
+## R004
+O orçamento deve calcular automaticamente:
+- Receita Total
+- Gastos Fixos
+- Gastos Extras
+- Investimentos
+- Saldo Projetado
+
+## R005
+O limite disponível do cartão deve ser calculado por:
+```typescript
+availableLimit =
+card.limit -
+card.currentUsage
+
+```
+
+## R006
+Gastos parcelados devem armazenar:
+```typescript
+parcel:
+"1/3"
+"8/10"
+"12/24"
+
+```
+
+## R007
+O calendário deve gerar eventos automaticamente a partir de:
+- Contas Fixas
+- Parcelamentos
+- Financiamentos
+- Recebimentos
+  
+## R008
+Financiamentos devem calcular:
+- Parcelas Pagas
+- Parcelas Restantes
+- Valor Pago
+- Saldo Devedor
+- Percentual Quitado
+
+---
+
+# FLUXO FINANCEIRO
+```
+Receita
+↓
+Orçamento
+↓
+Movimentações
+↓
+Cartões
+↓
+Investimentos
+↓
+Relatórios
+
+```
+---
+
+# ARQUITETURA
+
+```react
+Frontend
+│
+├── Dashboard
+├── Budget
+├── Transactions
+├── Calendar
+├── Investments
+├── Financing
+├── Settings
+```
+
+```node
+Backend
+│
+├── Auth
+├── Users
+├── Budget
+├── Transactions
+├── Cards
+├── Investments
+├── Financing
+├── Reports
+```
+---
+
+# ENTIDADES
+
+## User
+```
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+```
+
+## Transaction
+```
+interface Transaction {
+  id: string;
+
+  description: string;
+
+  amount: number;
+
+  category: string;
+
+  type:
+    | "INCOME"
+    | "EXPENSE";
+
+  date: Date;
+}
+```
+
+## CreditCard
+```
+interface CreditCard {
+  id: string;
+
+  bank: string;
+
+  limit: number;
+
+  currentUsage: number;
+
+  usageTarget: number;
+}
+```
+
+## Investment
+```
+interface Investment {
+  id: string;
+
+  name: string;
+
+  investedAmount: number;
+
+  currentValue: number;
+
+  profitability: number;
+}
+```
+
+## Financing
+```
+interface Financing {
+  id: string;
+
+  asset: string;
+
+  totalInstallments: number;
+
+  paidInstallments: number;
+
+  installmentValue: number;
+
+  remainingBalance: number;
+}
+```
+
+---
+
+# ROADMAP
+
+### Fase 1
+- Dashboard
+- Orçamento
+- Movimentações
+
+### Fase 2
+- Cartões
+- Calendário
+
+### Fase 3
+- Investimentos
+- Financiamentos
+
+### Fase 4
+- API
+- Banco de Dados
+
+### Fase 5
+- Inteligência Artificial
+- Insights Avançados
+
+---
+
+# SSD - FONTE DE VERDADE DOS DADOS
+
+Este projeto utiliza como fonte principal de dados:
+```
+src/data/mockData.ts
+```
+Todos os componentes devem consumir seus dados a partir desta estrutura.
+Qualquer nova funcionalidade deve atualizar o estado global e refletir automaticamente nos módulos:
+```
+Dashboard
+Orçamento
+Movimentações
+Calendário
+Investimentos
+Financiamentos
+```
+Essa última seção ("Fonte de Verdade dos Dados") é algo que eu incluiria obrigatoriamente porque ela ajuda muito quando você for pedir para uma IA corrigir bugs ou implementar funcionalidades no Maply. 
+Ela deixa explícito de onde os dados vêm e evita que a IA crie estados paralelos ou mocks desnecessários.
+
+
