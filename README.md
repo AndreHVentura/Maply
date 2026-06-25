@@ -51,6 +51,7 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 - Recharts
 - Shadcn/UI
 - Radix UI
+---
 
 ### Backend
 <p>
@@ -64,6 +65,7 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 - Mongoose
 - PostgreSQL
 - CORS
+---
 
 ### Banco de Dados
 <p>
@@ -73,6 +75,7 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 - MongoDB
 - PostgreSQL
 - Mongoose
+---
 
 ### Ferramentas
 <p>
@@ -143,6 +146,7 @@ Responsável por consolidar indicadores financeiros.
 - Aviso se parcela de financiamento em atraso
 - Info se gastos do mês > 90% da renda
 - Sucesso se há investimentos ativos
+---
 
 ## Orçamento
 Responsável pelo planejamento financeiro.
@@ -174,6 +178,7 @@ Responsável pelo planejamento financeiro.
 - Gastos fixos com dueDayOfMonth devem validar range 1–31
 - Cartão não pode ter targetLimit > limit
 - Ao salvar gasto extra com parcelas, valueInCents é o valor por parcela
+---
 
 ## Movimentações
 Responsável pelo registro financeiro.
@@ -196,6 +201,7 @@ Responsável pelo registro financeiro.
 - Gastos com cartão devem referenciar um CreditCard.id existente
 - Ao marcar como pago, atualizar CreditCard.usedInCents se for gasto de cartão
 - Drag-and-drop é apenas visual (reordenação local) — sem persistência de ordem
+---
 
 ## Calendário
 Responsável pelo acompanhamento de eventos financeiros.
@@ -218,6 +224,7 @@ Responsável pelo acompanhamento de eventos financeiros.
 - Eventos recorrentes são expandidos no frontend a partir das regras
 - Gastos fixos com dueDayOfMonth devem aparecer automaticamente no calendário
 - Dias com recebimento = destaque verde; dias com pagamento = destaque vermelho
+---
 
 ## Investimentos
 Responsável pela gestão patrimonial.
@@ -242,6 +249,7 @@ Responsável pela gestão patrimonial.
 - growthPercent = (profit / initialValue) * 100
 - Rendimento projetado usa fórmula de juros compostos: FV = PV × (1 + r)^t
 - Ao fazer aporte: currentValue += depositAmount, initialValue não muda
+---
 
 ## Financiamentos
 Responsável pelo acompanhamento de dívidas.
@@ -273,6 +281,7 @@ Responsável pelo acompanhamento de dívidas.
 - Status delayed se delayDays > 0
 - Status critical se delayDays > 30
 - Amortização reduz remainingInstallments ou o valor da parcela (usuário escolhe a modalidade)
+---
 
 ## Configurações
 
@@ -681,6 +690,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | POST   | /auth/login         | Gerar JWT               | 
 | POST   | /auth/refresh       | Renovar token           | 
 | DELETE | /auth/logout        | Invalidar refresh token |
+---
 
 ## Dashboard
 
@@ -689,6 +699,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | GET    | /dashboard/summary              | Saldo, KPIs, insights    |
 | GET    | /dashboard/spending-by-category | Dados para gráfico donut |
 | GET    | /dashboard/card-usage           | Uso de cartões por mês   |
+---
 
 ## Transações
 
@@ -699,6 +710,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | PUT    | /transactions/:id               | Editar                           |
 | DELETE | /transactions/:id               | Remover                          |
 | PATCH  | /transactions/:id/pay           | Marcar como pago                 |
+---
 
 ## Orçamentos
 
@@ -725,6 +737,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | POST   | /budget/goals                   | Adicionar meta        |
 | PUT    | /budget/goals/:id               | Editar meta           |
 | DELETE | /budget/goals/:id               | Remover meta          |
+---
 
 ## Investimentos
 
@@ -735,6 +748,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | PUT    | /investments/:id         | Editar               |
 | DELETE | /investments/:id         | Remover              |
 | POST   | /investments/:id/deposit | Aportar valor        |
+---
 
 ## Financiamentos
 
@@ -746,6 +760,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | DELETE | /financings/:id                 | Remover                  |
 | POST   | /financings/:id/amortize        | Registrar amortização    |
 | PATCH  | /financings/:id/pay-installment | Marcar parcela como paga |
+---
 
 ## Calendário
 
@@ -769,6 +784,8 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 - Investimentos
 - Financiamentos
 - Eventos de calendário
+
+---
 
 ## MongoDB
 - MongoDB (Mongoose)
