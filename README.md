@@ -187,35 +187,102 @@ Responsável pelo registro financeiro.
 
 - Componentes:
 
-| Componente | Responsabilidade |
-|------------|------------------|
-| TransactionCard | CRUD de gastos gerais com drag-and-drop |
-| CardTransactions | CRUD de gastos por cartão de crédito |
-| TransactionFilterFiltros: período, tipo, categoria
+| Componente        | Responsabilidade                        |
+|-------------------|-----------------------------------------|
+| TransactionCard   | CRUD de gastos gerais com drag-and-drop |
+| CardTransactions  | CRUD de gastos por cartão de crédito    |
+| TransactionFilter | Filtros: período, tipo, categoria       |
+
+### Regras de negócio:
+- Gastos com cartão devem referenciar um CreditCard.id existente
+- Ao marcar como pago, atualizar CreditCard.usedInCents se for gasto de cartão
+- Drag-and-drop é apenas visual (reordenação local) — sem persistência de ordem
 
 ## Calendário
 Responsável pelo acompanhamento de eventos financeiros.
-- Componentes
-- Recebimentos
-- Vencimentos
-- Parcelas
-- Contas Fixas
+
+- Dados necessários da API:
+
+| Metodo | Rota                          |
+|--------|-------------------------------|
+| GET    | /calendar/events?month=&year= |
+
+- Componentes:
+
+| Componente         | Responsabilidade                                  |
+|--------------------|---------------------------------------------------|
+| FinancialCalendar  | Grade mensal com marcação de eventos              | 
+| CalendarAlerts     | Lista de eventos próximos / em atraso             |
+| RecurringRulesCard | CRUD de regras de recorrência (ex: salário dia 5) |
+
+### Regras de negócio:
+- Eventos recorrentes são expandidos no frontend a partir das regras
+- Gastos fixos com dueDayOfMonth devem aparecer automaticamente no calendário
+- Dias com recebimento = destaque verde; dias com pagamento = destaque vermelho
 
 ## Investimentos
 Responsável pela gestão patrimonial.
-- Componentes
-- Carteira
-- Rentabilidade
-- Histórico
-- Evolução
+
+- Dados necessários da API:
+
+| Metodo | Rota                     |
+|--------|--------------------------|
+| GET    | /investments             |
+| POST   | /investments/:id/deposit |
+
+- Componentes:
+
+| Componente             | Responsabilidade                           |
+|------------------------|--------------------------------------------|
+| InvestmentSummary      | Total investido, rendimento, crescimento % |
+| EditableInvestmentCard | Card editável por investimento com aporte  |
+| AddInvestmentDialog    | Dialog para adicionar novo investimento    |
+
+### Regras de negócio:
+- profit = currentValue - initialValue
+- growthPercent = (profit / initialValue) * 100
+- Rendimento projetado usa fórmula de juros compostos: FV = PV × (1 + r)^t
+- Ao fazer aporte: currentValue += depositAmount, initialValue não muda
 
 ## Financiamentos
 Responsável pelo acompanhamento de dívidas.
-- Componentes
-- Parcelas
-- Saldo Devedor
-- Amortização
-- Histórico de Pagamentos
+
+- Dados necessários da API:
+
+| Metodo | Rota                            |
+|--------|---------------------------------|
+| GET    | /financings                     |
+| POST   | /financings/:id/amortize        |
+| PATCH  | /financings/:id/pay-installment |
+
+- Componentes:
+
+| Componente    | Responsabilidade                                               |
+|---------------|----------------------------------------------------------------|
+| FinancingCard | Painel completo de um financiamento com parcelas e amortização |
+
+- Campos calculados pelo frontend (a partir dos dados da API):
+
+| Campo                 | Fórmula                                               |
+|-----------------------|-------------------------------------------------------|
+| remainingInstallments | totalInstallments - paidInstallments                  |
+| remainingValue        | remainingInstallments × installmentValue (aproximado) |
+| percentPaid           | (paidInstallments / totalInstallments) × 100          |
+| delayDays             | Math.max(0, daysDiff(today, expectedDueDate))         |
+
+### Regras de negócio:
+- Status delayed se delayDays > 0
+- Status critical se delayDays > 30
+- Amortização reduz remainingInstallments ou o valor da parcela (usuário escolhe a modalidade)
+
+## Configurações
+
+Funcionalidades:
+- Editar nome, email e senha
+- Preferência de moeda e locale
+- Tema (claro/escuro)
+- Exportar dados (JSON/CSV)
+- Excluir conta
 
 ---
 
