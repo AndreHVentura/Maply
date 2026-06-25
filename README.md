@@ -250,31 +250,91 @@ Relatórios
 ```
 ---
 
-# ARQUITETURA
+# ARQUITETURA DAS PASTAS
 
 ```react
-Frontend
-│
-├── Dashboard
-├── Budget
-├── Transactions
-├── Calendar
-├── Investments
-├── Financing
-├── Settings
+frontend/src/
+├── components/
+│   ├── layout/           # AppSidebar, MainLayout
+│   ├── ui/               # Shadcn primitivos (não editar)
+│   ├── cards/            # Dashboard cards
+│   ├── budget/           # Módulo Orçamentos
+│   ├── transactions/     # Módulo Movimentações
+│   ├── calendar/         # Módulo Calendário
+│   ├── investments/      # Módulo Investimentos
+│   ├── financing/        # Módulo Financiamentos
+│   └── shared/           # Componentes reutilizáveis entre módulos
+├── domain/               # ★ NOVO — Value Objects e entidades do front
+│   ├── money.ts
+│   ├── financial-date.ts
+│   ├── transaction-list.ts
+│   └── index.ts
+├── hooks/
+│   ├── use-mobile.tsx
+│   ├── use-toast.ts
+│   ├── use-dashboard.ts  # ★ NOVO
+│   ├── use-budget.ts     # ★ NOVO
+│   └── use-transactions.ts # ★ NOVO
+├── services/             # ★ NOVO — chamadas HTTP (TanStack Query)
+│   ├── api-client.ts
+│   ├── transaction.service.ts
+│   ├── budget.service.ts
+│   ├── investment.service.ts
+│   └── financing.service.ts
+├── types/                # ★ NOVO — contratos TypeScript centralizados
+│   ├── transaction.types.ts
+│   ├── budget.types.ts
+│   ├── investment.types.ts
+│   ├── financing.types.ts
+│   └── index.ts
+├── pages/                # Existente — apenas composição
+├── lib/
+│   ├── utils.ts
+│   └── formatters.ts     # ★ NOVO — formatCurrency e helpers
+└── data/
+    └── mockData.ts       # Temporário — remover ao integrar com API
 ```
 
 ```node
-Backend
-│
-├── Auth
-├── Users
-├── Budget
-├── Transactions
-├── Cards
-├── Investments
-├── Financing
-├── Reports
+backend/
+├── src/
+│   ├── domain/           # ★ Value Objects e entidades de negócio
+│   │   ├── money.ts
+│   │   ├── financial-date.ts
+│   │   ├── transaction.entity.ts
+│   │   ├── budget.entity.ts
+│   │   ├── investment.entity.ts
+│   │   └── financing.entity.ts
+│   ├── repositories/
+│   │   ├── interfaces/   # contratos (ITransactionRepository, etc.)
+│   │   ├── postgres/     # implementações Prisma
+│   │   └── mongo/        # implementações Mongoose
+│   ├── services/
+│   │   ├── transaction.service.ts
+│   │   ├── budget.service.ts
+│   │   ├── dashboard.service.ts
+│   │   ├── investment.service.ts
+│   │   ├── financing.service.ts
+│   │   └── auth.service.ts
+│   ├── controllers/
+│   │   ├── transaction.controller.ts
+│   │   ├── budget.controller.ts
+│   │   ├── dashboard.controller.ts
+│   │   ├── investment.controller.ts
+│   │   ├── financing.controller.ts
+│   │   └── auth.controller.ts
+│   ├── routes/
+│   │   └── index.ts
+│   ├── middleware/
+│   │   ├── auth.middleware.ts
+│   │   ├── validate.middleware.ts
+│   │   └── error.middleware.ts
+│   ├── types/
+│   │   └── index.ts
+│   └── app.ts
+├── prisma/
+│   └── schema.prisma
+└── package.json
 ```
 ---
 
