@@ -673,7 +673,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 
 # ENDPOINTS POR RECURSO
 
-### Auth
+## Auth
 
 | Método | Rota                | Descrição               |
 |--------|---------------------|-------------------------|
@@ -682,7 +682,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | POST   | /auth/refresh       | Renovar token           | 
 | DELETE | /auth/logout        | Invalidar refresh token |
 
-### Dashboard
+## Dashboard
 
 | Método | Rota                            | Descrição                |
 |--------|---------------------------------|--------------------------|
@@ -690,7 +690,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | GET    | /dashboard/spending-by-category | Dados para gráfico donut |
 | GET    | /dashboard/card-usage           | Uso de cartões por mês   |
 
-### Transações
+## Transações
 
 | Método | Rota                            | Descrição                        |
 |--------|---------------------------------|----------------------------------|
@@ -700,7 +700,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | DELETE | /transactions/:id               | Remover                          |
 | PATCH  | /transactions/:id/pay           | Marcar como pago                 |
 
-### Orçamentos
+## Orçamentos
 
 | Método | Rota                            | Descrição             |
 |--------|---------------------------------|-----------------------|
@@ -726,7 +726,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | PUT    | /budget/goals/:id               | Editar meta           |
 | DELETE | /budget/goals/:id               | Remover meta          |
 
-### Investimentos
+## Investimentos
 
 | Método | Rota                     | Descrição            |
 |--------|--------------------------|----------------------|
@@ -736,7 +736,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | DELETE | /investments/:id         | Remover              |
 | POST   | /investments/:id/deposit | Aportar valor        |
 
-### Financiamentos
+## Financiamentos
 
 | Método | Rota                            | Descrição                |
 |--------|---------------------------------|--------------------------|
@@ -747,7 +747,7 @@ SPEC → TYPES → TESTS → IMPLEMENTATION → REVIEW
 | POST   | /financings/:id/amortize        | Registrar amortização    |
 | PATCH  | /financings/:id/pay-installment | Marcar parcela como paga |
 
-### Calendário
+## Calendário
 
 | Método | Rota                 | Descrição             |
 |--------|----------------------|-----------------------|
