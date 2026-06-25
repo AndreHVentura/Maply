@@ -30,7 +30,6 @@ O sistema oferece uma visão consolidada da situação financeira do usuário at
 
 ![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow?style=for-the-badge)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)
-![Sprint](https://img.shields.io/badge/Sprint-2-purple?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-SSD-orange?style=for-the-badge)
 ![Finance](https://img.shields.io/badge/Domain-Finance-success?style=for-the-badge)
